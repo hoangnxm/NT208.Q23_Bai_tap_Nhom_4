@@ -1,6 +1,6 @@
 <?php
 
-$activeCustomers = []
+$activeCustomers = [];
 
 foreach ($customers as $customer) {
     if ($customer['active']) {

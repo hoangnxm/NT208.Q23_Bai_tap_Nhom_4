@@ -56,3 +56,22 @@ Sau khi sửa xong:
 - Danh sách đơn hàng hiển thị đúng.
 - Tính toán checkout đúng logic.
 - Báo cáo và cài đặt không còn lỗi syntax.
+
+## Bug 1 - Syntax
+- Dòng 3 $activeCustomers = [] trong trang customers thiếu dấu ";"
+## Bug 2 - Syntax
+- Dòng 15 thiếu dấu ")" sau foreach ($totalsByCategory as $category => $total trong trang report
+## Bug 3 - Syntax
+- Dòng 5 thiếu dấu "," sau 'Asia/Ho_Chi_Minh' trong trang settings
+## Bug 4 - Logic
+- Dòng 14 trong trang checkout phần trăm giảm phải là 0.1 không phải là 10
+## Bug 5 - Logic
+- Dòng 17 trong trang checkout VAT phải lấy giá tổng trừ đi giảm giá rồi mới được tính sửa thành $vat = ($subtotal - $discountValue) * 0.1;
+## Bug 6 - Logic
+- Dòng 16 trong trang checkout đơn hàng trên 50 mới được free ship sửa thành $shippingFee = $subtotal >= 50 ? 0 : 5;
+## Bug 7 - Logic
+- Dòng 19 trong trang dashboard vì tìm đơn hàng còn ít hàng nhất nên phải check bé hơn thay vì lớn hơn sửa thành if ($product['stock'] < 5)
+## Bug 8 - Logic
+- Dòng 12 trong trang orders vì làm newest frist thì phải lấy các đơn hàng theo thứ tự giảm dần sửa thành return $right['id'] <=> $left['id'];
+## Bug 9 - Logic
+- Dòng 12 trong trang dashboard lợi nhuận phải tính thêm tiền chứ không tính chỉ có số lượng sửa thành $totalRevenue += $item['qty'] * $products[$item['sku']]['price'];
